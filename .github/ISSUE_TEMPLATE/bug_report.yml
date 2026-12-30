@@ -1,0 +1,89 @@
+name: Bug Report
+description: Report a bug in Apsil Agent (Windows recorder, OCR, read-only gRPC, HUD, or packaging)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!CAUTION]
+        > **PRIVACY & IP WARNING — READ BEFORE SUBMITTING**
+        > **NEVER paste or attach:**
+        > - Your Star Citizen **`Client ID`**, **`USER.cfg` secrets**, **gRPC passphrase**, or private tokens
+        > - Raw **`.p4k`** game files or copyrighted game assets
+        > - Unredacted `client.local.json` or raw capture files containing personal identifiers
+        >
+        > For **security vulnerabilities**, do **not** open a public issue — email `contact@apsil.eu` (`[INCIDENT-SEC]`) or see [apsil.eu/security.html](https://apsil.eu/security.html).
+
+  - type: input
+    id: agent_version
+    attributes:
+      label: Apsil Agent version
+      description: Version shown in the title bar or About tab (Beta 0.9.x or v0.7.x)
+      placeholder: "e.g. v0.9.0"
+    validations:
+      required: true
+
+  - type: input
+    id: game_version
+    attributes:
+      label: Star Citizen version & channel
+      description: Game version and channel where the issue occurred
+      placeholder: "e.g. Star Citizen 5.0.4 LIVE (Borderless Windowed)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Capture / OCR (r_DisplayInfo)
+        - Read-only gRPC Telemetry
+        - Replay Export (.apreplay / .share.apreplay)
+        - Solo HUD / Local Audio
+        - Pre-Flight / Settings / Portable Mode
+        - Packaging / Install / .NET 10 Runtime / SmartScreen
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps to trigger the problem
+      placeholder: |
+        1. Launch ApsilAgent.exe
+        2. Start Star Citizen in Borderless Windowed with r_DisplayInfo = 3
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs. actual behavior
+      description: What you expected to happen and what happened instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Environment & redacted diagnostic log note
+      description: "Windows version, display resolution/DPI scaling, .NET 10 Desktop Runtime version. Tip: in Apsil Agent, open the Debug tab -> 'Export diagnostic' to generate a redacted report (zero secrets, zero raw frames) and paste relevant excerpts below."
+      placeholder: |
+        OS: Windows 11 24H2 x64 (2560x1440, 100% scaling)
+        Runtime: .NET 10 Desktop Runtime x64
+        Redacted diagnostic excerpt:
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy & IP checklist
+      options:
+        - label: I confirm this report contains ZERO Star Citizen Client IDs, USER.cfg secrets, gRPC passphrases, private tokens, or .p4k files.
+          required: true

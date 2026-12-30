@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ApsilCollector</AssemblyName>
+    <RootNamespace>Apsil.Agent.Cli</RootNamespace>
+    <StartupObject>Apsil.Agent.Cli.Program</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'public-local'">
+    <DefineConstants>$(DefineConstants);BUILD_PUBLIC_LOCAL</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'full-lab'">
+    <DefineConstants>$(DefineConstants);BUILD_FULL_LAB;FEATURE_LIVE_RELAY;FEATURE_UPLOAD_30HZ;FEATURE_DEBRIEF_SHARE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="ApsilAgent.Core.csproj" />
+    <Compile Include="src\Cli\**\*.cs" />
+  </ItemGroup>
+</Project>

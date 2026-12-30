@@ -1,0 +1,52 @@
+name: CI Public Check (apsil-agent)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public-local:
+    if: startsWith(github.repository, 'apsil-eu/')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify public invariants and forbidden Windows APIs
+        shell: pwsh
+        run: |
+          if (Test-Path "restricted") {
+            throw "Unexpected directory present in public mirror: restricted/"
+          }
+          $forbiddenApis = "TriggerGameAction|OpenProcess|ReadProcessMemory|WriteProcessMemory|VirtualAllocEx|CreateRemoteThread|SetWindowsHookEx|NtReadVirtualMemory|Registry\.CurrentUser|Registry\.LocalMachine|Registry\.SetValue|requireAdministrator"
+          $hits = Get-ChildItem -Path "src" -Recurse -Filter "*.cs" -File -ErrorAction SilentlyContinue |
+            Select-String -Pattern $forbiddenApis -ErrorAction SilentlyContinue
+          if ($hits) { $hits | Write-Host; exit 1 }
+          $buildFiles = Get-ChildItem -Path "." -Recurse -Include "*.csproj","Directory.Build.props" -File -ErrorAction SilentlyContinue
+          foreach ($bf in $buildFiles) {
+            $btxt = [IO.File]::ReadAllText($bf.FullName, [Text.Encoding]::UTF8)
+            if ($btxt -match "<AllowUnsafeBlocks>\s*true\s*</AllowUnsafeBlocks>") {
+              throw "AllowUnsafeBlocks=true is forbidden in $($bf.FullName)"
+            }
+          }
+      - name: Build public-local
+        shell: pwsh
+        run: |
+          ./build.ps1 -Profile public-local
+      - name: Check capabilities
+        shell: pwsh
+        run: |
+          $exe = "bin/public-local/ApsilAgent.exe"
+          if (-not (Test-Path $exe)) { throw "Missing $exe" }
+          $out = & $exe --print-capabilities
+          Write-Host "$exe => $out"
+          if ($out -notmatch "profile=public-local" -or $out -notmatch "liveRelay=False") { throw "Unexpected capabilities: $out" }
+      - name: Run public-local test suite
+        shell: pwsh
+        run: |
+          ./run_tests.ps1 -Profile public-local

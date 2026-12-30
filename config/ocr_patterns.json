@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "source_sample": "synthetic_r_displayinfo_fixture",
+  "notes": "Tested regex patterns for Star Citizen r_DisplayInfo (level 2/3/4). Coordinates in planet-local CamPos use meters (6 decimals); Zone Pos uses m inside ships and km at planetary/system/root scales.",
+  "patterns": {
+    "client": {
+      "regex": "Client:\\s*(?<player>\\S+)\\s+Id:\\s*(?<id>\\d+)",
+      "units": {},
+      "frame": "meta",
+      "sample": "Client: Pilot01 Id: 100000000001"
+    },
+    "cam_dir": {
+      "regex": "CamDir:\\s*(?<x>-?\\d+(?:\\.\\d+)?)\\s+(?<y>-?\\d+(?:\\.\\d+)?)\\s+(?<z>-?\\d+(?:\\.\\d+)?)\\s+FOV:\\s*(?<fov>\\d+(?:\\.\\d+)?)",
+      "units": { "x": "deg", "y": "deg", "z": "deg", "fov": "deg" },
+      "frame": "CAMERA_EULER_DEG",
+      "sample": "CamDir: 92  4 -35 FOV: 71 Focal: 3.00 FStop: 64.0"
+    },
+    "zone_pos_meters": {
+      "regex": "Zone:\\s*(?<zone>\\S+)\\s+Pos:\\s*(?<x>-?\\d+\\.\\d+)m\\s+(?<y>-?\\d+\\.\\d+)m\\s+(?<z>-?\\d+\\.\\d+)m",
+      "units": { "x": "m", "y": "m", "z": "m" },
+      "frame": "SHIP_LOCAL",
+      "sample": "Zone: DEMO_Fighter_Mk1_100000000001 Pos: 0.00m 5.06m 0.47m"
+    },
+    "zone_pos_km": {
+      "regex": "Zone:\\s*(?<zone>\\S+)\\s+Pos:\\s*(?<x>-?\\d+\\.\\d+)km\\s+(?<y>-?\\d+\\.\\d+)km\\s+(?<z>-?\\d+\\.\\d+)km",
+      "units": { "x": "km", "y": "km", "z": "km" },
+      "frame": "PLANET_OR_SYSTEM_OR_ROOT",
+      "sample": "Zone: SolarSystem_2000000001574 Pos: 22461506.5190km 37184933.3673km -103.9524km"
+    },
+    "planet_status": {
+      "regex": "Planet:(?<planet>\\S+)\\s+\\((?<status>[^)]+)\\)",
+      "units": {},
+      "frame": "meta",
+      "sample": "Planet:stanton4  (Load Complete)"
+    },
+    "cam_pos_planet_zone": {
+      "regex": "CamPos Planet Zone:\\s*(?<x>-?\\d+\\.\\d+)\\s+(?<y>-?\\d+\\.\\d+)\\s+(?<z>-?\\d+\\.\\d+)",
+      "units": { "x": "m", "y": "m", "z": "m" },
+      "frame": "PLANET_FIXED",
+      "sample": "CamPos Planet Zone: -811597.543805 578733.512772 -103952.351270"
+    },
+    "planet_metrics": {
+      "regex": "Radius:\\s*(?<radius>\\d+\\.\\d+)\\s+ElevationUnderCam:\\s*(?<elevation>-?\\d+\\.\\d+)\\s+Altitude\\s+(?<altitude>-?\\d+\\.\\d+)",
+      "units": { "radius": "m", "elevation": "m", "altitude": "m" },
+      "frame": "PLANET_FIXED",
+      "sample": "Radius: 1000000.000000 ElevationUnderCam: 682.500000 Altitude 1529.624878"
+    },
+    "universe_time": {
+      "regex": "UniverseTime:\\s*(?<universe_time>.+)",
+      "units": {},
+      "frame": "meta",
+      "sample": "UniverseTime: Thu Oct 27 07:31:05 2991"
+    },
+    "current_location": {
+      "regex": "Current player location\\s*:\\s*(?<location>.+)",
+      "units": {},
+      "frame": "meta",
+      "sample": "Current player location : Stanton4"
+    }
+  }
+}

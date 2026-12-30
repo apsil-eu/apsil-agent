@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: Apsil.ApsilAgent
+PackageVersion: 0.9.0
+PackageLocale: en-US
+Publisher: Apsil Community
+PublisherUrl: https://apsil.eu
+PublisherSupportUrl: https://apsil.eu
+PackageName: Apsil Agent
+PackageUrl: https://apsil.eu
+License: AGPL-3.0
+LicenseUrl: https://github.com/apsil-eu/apsil-agent/blob/v0.9.0/LICENSE
+ShortDescription: Read-only, zero-admin local telemetry capture and offline replay agent for Star Citizen.
+Description: >-
+  Independent open-source Windows agent capturing r_DisplayInfo OCR and read-only local gRPC telemetry
+  into compact .apreplay files for offline 3D/2D replay. Zero memory reading, zero DLL injection, zero admin rights.
+  Not affiliated with or endorsed by Roberts Space Industries or Cloud Imperium Games.
+Tags:
+  - star-citizen
+  - telemetry
+  - replay
+  - ocr
+  - open-source
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>TestRunner</AssemblyName>
+    <RootNamespace>Apsil.Agent.Tests</RootNamespace>
+    <StartupObject>Apsil.Agent.Tests.TestMain</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'public-local'">
+    <DefineConstants>$(DefineConstants);BUILD_PUBLIC_LOCAL</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'full-lab'">
+    <DefineConstants>$(DefineConstants);BUILD_FULL_LAB;FEATURE_LIVE_RELAY;FEATURE_UPLOAD_30HZ;FEATURE_DEBRIEF_SHARE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="ApsilAgent.Core.csproj" />
+    <Compile Include="src\App\Controllers\AutoRecordController.cs" />
+    <Compile Include="src\App\Controllers\HotkeyController.cs" />
+    <Compile Include="src\App\Win32OverlayInterop.cs" />
+    <Compile Include="src\App\Overlay\**\*.cs" />
+    <Compile Include="src\App\Theme\**\*.cs" />
+    <Compile Include="src\App\Views\PreFlightRackControl.cs" />
+    <Compile Include="src\App\Views\ReplaysView*.cs" />
+    <Compile Include="src\App\Views\SettingsView*.cs" />
+    <Compile Include="src\App\Views\SparkbarControl.cs" />
+    <Compile Include="src\App\SoloHud\**\*.cs" />
+    <Compile Include="src\App\Audio\**\*.cs" />
+    <Compile Include="tests\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Profile)' == 'full-lab'">
+    <Compile Include="restricted\LiveUi\**\*.cs" />
+    <Compile Include="restricted\DebriefShare\DebriefConsentDialog.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.9.0</Version>
+    <AssemblyVersion>0.9.0.0</AssemblyVersion>
+    <FileVersion>0.9.0.0</FileVersion>
+    <InformationalVersion>0.9.0</InformationalVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release'">true</ContinuousIntegrationBuild>
+    <PathMap>$(MSBuildThisFileDirectory)=/apsil-agent/</PathMap>
+    <Profile Condition="'$(Profile)' == ''">public-local</Profile>
+    <DebugType Condition="'$(Configuration)' == 'Release' and '$(Profile)' != 'full-lab'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release' and '$(Profile)' != 'full-lab'">false</DebugSymbols>
+    <BaseIntermediateOutputPath>obj\$(Profile)\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <OutputPath>bin\$(Profile)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+</Project>

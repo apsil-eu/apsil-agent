@@ -1,0 +1,55 @@
+name: Feature Request
+description: Suggest an improvement or enhancement for Apsil Agent
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!NOTE]
+        > **Scope & Non-Goals Reminder**
+        > Apsil Agent is a solo-maintained, **100% local and read-only** community tool. Proposals are **out of scope** if they require:
+        > - Memory reading, DLL injection, or DirectX/Vulkan hooking
+        > - Automated gameplay, macros, or `TriggerGameAction` calls (gRPC is strictly read-only: `TelemetryStream` & `ListTriggerableActions`)
+        > - `.p4k` extraction or copyrighted CIG game assets
+        > - Admin/UAC rights, Windows Registry writes, or third-party NuGet dependencies
+        > - Monetization, ads, paid tiers, or donation flows
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target area
+      options:
+        - Capture / OCR (r_DisplayInfo)
+        - Read-only gRPC Telemetry
+        - Replay Export & Session Management
+        - Solo HUD / Local Audio (opt-in)
+        - UX / Accessibility / Localization
+        - Packaging / Verification
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or pilot workflow
+      description: What problem are you trying to solve during flight review or capture?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like to see while staying strictly local and read-only.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope_check
+    attributes:
+      label: Boundary confirmation
+      options:
+        - label: This request respects Apsil's read-only telemetry boundary (no memory reading, no game automation/macros, no .p4k extraction, no admin rights).
+          required: true

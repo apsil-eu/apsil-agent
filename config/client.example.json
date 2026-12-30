@@ -1,0 +1,82 @@
+{
+  "CaptureRegion": {
+    "X": 1190,
+    "Y": 0,
+    "Width": 730,
+    "Height": 389
+  },
+  "Grpc": {
+    "Host": "127.0.0.1",
+    "Port": 2942,
+    "Passphrase": "",
+    "ReadOnly": true,
+    "ActionsIntervalMs": 5000
+  },
+  "Ocr": {
+    "TargetHz": 30,
+    "LanguageTag": "en-US",
+    "WorkerCount": 1,
+    "MaxSpeedMismatchRatio": 1.5,
+    "EnableRowBandPacking": true,
+    "EngineMode": "Auto"
+  },
+  "Overlay": {
+    "Enabled": true,
+    "ClickThrough": true,
+    "ShowCaptureGuide": false,
+    "HudX": 24,
+    "HudY": 24,
+    "HudMonitor": "",
+    "MinimizeToTray": true,
+    "MinimizeOnRecord": false,
+    "ShowOcrQualityAlert": true,
+    "DetailedHud": false,
+    "DockStatusPillTopRight": true,
+    "Cloak": {
+      "Enabled": false,
+      "Mode": "Compact",
+      "Coverage": "Compact",
+      "HideInMenu": true,
+      "ShowAnomalyLog": true,
+      "ExportDiagLog": false,
+      "MarginPx": 0,
+      "Opacity": 0.94
+    }
+  },
+  "Output": {
+    "OutputDir": "captures",
+    "FilePrefix": "apsil_session",
+    "LocalPlayerAlias": "",
+    "FlushEveryFrame": true,
+    "EnableBinaryReplaySink": true,
+    "EnableJsonlSink": false,
+    "SmartFileNaming": true,
+    "InstantReplayMode": false,
+    "InstantReplaySeconds": 180,
+    "AutoSplitOnMainMenu": true
+  },
+  "ClockSync": {
+    "EnableBackendTime": false,
+    "BackendTimeUrl": "https://api.apsil.eu/time",
+    "BackendTimeoutMs": 1500,
+    "EnableSntp": false,
+    "SntpHost": "time.cloudflare.com",
+    "SntpPort": 123,
+    "SntpTimeoutMs": 1500
+  },
+  "Hotkeys": {
+    "StartStop": "Ctrl+Alt+F9",
+    "SaveInstantReplay": "Ctrl+Alt+F10",
+    "Bookmark": "Ctrl+Alt+F11",
+    "FormationLap": "Ctrl+Alt+F12"
+  },
+  "Account": {
+    "ApiBaseUrl": "https://api.apsil.eu",
+    "DeviceId": "",
+    "DisplayName": ""
+  },
+  "Ui": {
+    "Language": "",
+    "ColorblindMode": false
+  }
+}

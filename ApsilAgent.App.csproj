@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RootNamespace>Apsil.Agent.App</RootNamespace>
+    <StartupObject>Apsil.Agent.App.Program</StartupObject>
+    <ApplicationIcon>assets\apsil.ico</ApplicationIcon>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'public-local'">
+    <AssemblyName>ApsilAgent</AssemblyName>
+    <DefineConstants>$(DefineConstants);BUILD_PUBLIC_LOCAL</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'full-lab'">
+    <AssemblyName>ApsilAgent-lab</AssemblyName>
+    <DefineConstants>$(DefineConstants);BUILD_FULL_LAB;FEATURE_LIVE_RELAY;FEATURE_UPLOAD_30HZ;FEATURE_DEBRIEF_SHARE;APSIL_UI_APP</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(Profile)' == 'public-local'">
+    <ProjectReference Include="ApsilAgent.Core.csproj" />
+    <Compile Include="src\App\**\*.cs" />
+  </ItemGroup>
+
+  <!-- In full-lab, ExtensionBootstrap.cs gates LiveSessionPanelForm and ApplicationExit behind #if APSIL_UI_APP,
+       so ApsilAgent-lab compiles core + restricted + App directly to keep ApsilAgent.Core.dll headless for CLI. -->
+  <ItemGroup Condition="'$(Profile)' == 'full-lab'">
+    <Compile Include="src\Common\**\*.cs" />
+    <Compile Include="src\Telemetry\**\*.cs" />
+    <Compile Include="src\Capture\**\*.cs" />
+    <Compile Include="src\Ocr\**\*.cs" />
+    <Compile Include="src\Pipeline\**\*.cs" />
+    <Compile Include="restricted\**\*.cs" />
+    <Compile Include="src\App\**\*.cs" />
+  </ItemGroup>
+</Project>

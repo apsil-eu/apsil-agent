@@ -1,0 +1,13 @@
+; Extrait USER.cfg recommande pour Apsil Agent & 3D Combat Replay
+; Placer dans : ...\Roberts Space Industries\StarCitizen\<LIVE|PTU|EPTU|HOTFIX|TECH-PREVIEW>\USER.cfg
+
+; Affiche les coordonnees 3D (Zone Pos, CamDir, CamPos Planet Zone, Radius, Altitude)
+r_DisplayInfo = 3
+
+; Rappel des options a activer en jeu :
+; - Options > Comms, FOIP & Head Tracking (bas de page) :
+;     Game Telemetry            : Enabled
+;     Game Telemetry Debug Info : Enabled
+;     Game Telemetry Actions    : Disabled (recommande, ce projet est en lecture seule)
+; - Options > Graphics :
+;     Window Mode               : Borderless (requis si vous utilisez l'overlay)

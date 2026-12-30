@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ApsilAgent.Core</AssemblyName>
+    <RootNamespace>Apsil.Agent</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'public-local'">
+    <DefineConstants>$(DefineConstants);BUILD_PUBLIC_LOCAL</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Profile)' == 'full-lab'">
+    <DefineConstants>$(DefineConstants);BUILD_FULL_LAB;FEATURE_LIVE_RELAY;FEATURE_UPLOAD_30HZ;FEATURE_DEBRIEF_SHARE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ApsilAgent" Condition="'$(Profile)' != 'full-lab'" />
+    <InternalsVisibleTo Include="ApsilAgent-lab" Condition="'$(Profile)' == 'full-lab'" />
+    <InternalsVisibleTo Include="ApsilCollector" />
+    <InternalsVisibleTo Include="TestRunner" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="src\Common\**\*.cs" />
+    <Compile Include="src\Telemetry\**\*.cs" />
+    <Compile Include="src\Capture\**\*.cs" />
+    <Compile Include="src\Ocr\**\*.cs" />
+    <Compile Include="src\Pipeline\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Profile)' == 'public-local'">
+    <Compile Include="src\Extensions\ExtensionStub.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Profile)' == 'full-lab'">
+    <Compile Include="restricted\**\*.cs" Exclude="restricted\LiveUi\**\*.cs;restricted\DebriefShare\DebriefConsentDialog.cs" />
+  </ItemGroup>
+</Project>
