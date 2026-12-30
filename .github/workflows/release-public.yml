@@ -79,9 +79,19 @@ jobs:
             }
             $pdbs = Get-ChildItem -Path $root -Recurse -Filter "*.pdb" -File
             if ($pdbs.Count -gt 0) { throw "Smoke-test found unexpected .pdb files: $($pdbs.Count)" }
-            $cap = & (Join-Path $root "ApsilAgent.exe") --print-capabilities
+            $capFile = [IO.Path]::GetTempFileName()
+            try {
+              $proc = Start-Process -FilePath (Join-Path $root "ApsilAgent.exe") -ArgumentList "--print-capabilities" -NoNewWindow -Wait -PassThru -RedirectStandardOutput $capFile
+              if ($proc.ExitCode -ne 0) {
+                throw "Smoke-test ApsilAgent.exe exited with code $($proc.ExitCode)"
+              }
+              $cap = ([IO.File]::ReadAllText($capFile, [Text.Encoding]::UTF8) -replace "\r?\n", " ").Trim()
+            }
+            finally {
+              if (Test-Path $capFile) { Remove-Item -Path $capFile -Force -ErrorAction SilentlyContinue }
+            }
             Write-Host "Smoke capabilities: $cap"
-            if ($cap -notmatch "profile=public-local" -or $cap -notmatch "liveRelay=False") {
+            if ([string]::IsNullOrWhiteSpace($cap) -or $cap -notmatch "profile=public-local" -or $cap -notmatch "liveRelay=False") {
               throw "Smoke-test invalid capabilities: $cap"
             }
           }
@@ -176,8 +186,18 @@ jobs:
           if ((Get-ChildItem -Path $stageDir -Recurse -Filter "*.pdb" -File).Count -gt 0) {
             throw "Unexpected .pdb file found in post-sign staging."
           }
-          $cap = & (Join-Path $stageDir "ApsilAgent.exe") --print-capabilities
-          if ($cap -notmatch "profile=public-local" -or $cap -notmatch "liveRelay=False") {
+          $capFile = [IO.Path]::GetTempFileName()
+          try {
+            $proc = Start-Process -FilePath (Join-Path $stageDir "ApsilAgent.exe") -ArgumentList "--print-capabilities" -NoNewWindow -Wait -PassThru -RedirectStandardOutput $capFile
+            if ($proc.ExitCode -ne 0) {
+              throw "Post-sign ApsilAgent.exe exited with code $($proc.ExitCode)"
+            }
+            $cap = ([IO.File]::ReadAllText($capFile, [Text.Encoding]::UTF8) -replace "\r?\n", " ").Trim()
+          }
+          finally {
+            if (Test-Path $capFile) { Remove-Item -Path $capFile -Force -ErrorAction SilentlyContinue }
+          }
+          if ([string]::IsNullOrWhiteSpace($cap) -or $cap -notmatch "profile=public-local" -or $cap -notmatch "liveRelay=False") {
             throw "Post-sign capabilities invalid: $cap"
           }
 

@@ -43,9 +43,17 @@ jobs:
         run: |
           $exe = "bin/public-local/ApsilAgent.exe"
           if (-not (Test-Path $exe)) { throw "Missing $exe" }
-          $out = & $exe --print-capabilities
+          $capFile = [IO.Path]::GetTempFileName()
+          try {
+            $proc = Start-Process -FilePath $exe -ArgumentList "--print-capabilities" -NoNewWindow -Wait -PassThru -RedirectStandardOutput $capFile
+            if ($proc.ExitCode -ne 0) { throw "ApsilAgent.exe exited with code $($proc.ExitCode)" }
+            $out = ([IO.File]::ReadAllText($capFile, [Text.Encoding]::UTF8) -replace "\r?\n", " ").Trim()
+          }
+          finally {
+            if (Test-Path $capFile) { Remove-Item -Path $capFile -Force -ErrorAction SilentlyContinue }
+          }
           Write-Host "$exe => $out"
-          if ($out -notmatch "profile=public-local" -or $out -notmatch "liveRelay=False") { throw "Unexpected capabilities: $out" }
+          if ([string]::IsNullOrWhiteSpace($out) -or $out -notmatch "profile=public-local" -or $out -notmatch "liveRelay=False") { throw "Unexpected capabilities: $out" }
       - name: Run public-local test suite
         shell: pwsh
         run: |
